@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --color-ink: #17372b;
+  --color-green: #174b36;
+  --color-orange: #ef8a35;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family:
+    "Noto Sans Arabic", "Noto Sans", "Segoe UI", Tahoma, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: #e6f1e9;
+  color: #17372b;
+}
+
+:focus-visible {
+  outline-color: var(--color-orange);
+}
+
+@layer components {
+  .form-label {
+    @apply text-sm font-semibold text-ink;
+  }
+
+  .admin-field {
+    @apply min-h-11 rounded-xl border border-line bg-white px-3 text-sm text-ink outline-none transition placeholder:text-slate-400 focus:border-blue focus:ring-4 focus:ring-blue/10;
+  }
+
+  .prose-copy h2 {
+    @apply text-lg font-semibold tracking-tight text-ink;
+  }
+
+  .prose-copy p {
+    @apply mt-2 text-sm leading-7 text-muted;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
