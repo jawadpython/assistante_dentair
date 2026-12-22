@@ -3,7 +3,6 @@ const unsplash = (photo: string, width: number) =>
 
 export const siteConfig = {
   brandName: "SYNET Formation",
-  brandMark: "ADP",
   shortDescription:
     "تكوين Assistante Dentaire Professionnelle حضوري بالدار البيضاء، نظري وتطبيقي.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL?.trim() ?? "",

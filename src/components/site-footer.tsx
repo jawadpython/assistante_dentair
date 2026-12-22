@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
@@ -12,10 +13,17 @@ export function SiteFooter() {
               href="#accueil"
               className="inline-flex items-center gap-3"
             >
-              <span className="grid size-10 place-items-center rounded-xl border border-white/25 text-sm font-bold tracking-wide">
-                {siteConfig.brandMark}
-              </span>
-              <span className="text-base font-bold">
+              <Image
+                src="/synet-logo-transparent.png"
+                alt="SYNET IT Solutions & Training"
+                width={1200}
+                height={1200}
+                className="size-16 shrink-0 rounded-full object-contain sm:size-20"
+              />
+              <span
+                dir="ltr"
+                className="text-lg font-extrabold tracking-tight"
+              >
                 {siteConfig.brandName}
               </span>
             </Link>

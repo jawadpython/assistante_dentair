@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowLeft, Menu, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
@@ -27,17 +28,25 @@ export function SiteHeader() {
       >
         تخطّي إلى المحتوى
       </a>
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-7 lg:px-10">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-7 lg:px-10">
         <Link
           href="#accueil"
           onClick={closeMenu}
           className="flex min-w-0 items-center gap-2.5"
         >
-          <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-green text-sm font-bold tracking-wide text-white">
-            {siteConfig.brandMark}
-          </span>
+          <Image
+            src="/synet-logo-transparent.png"
+            alt="SYNET IT Solutions & Training"
+            width={1200}
+            height={1200}
+            priority
+            className="size-12 shrink-0 rounded-full object-contain sm:size-14"
+          />
           <span className="min-w-0">
-            <span className="block truncate text-sm font-bold text-ink sm:text-base">
+            <span
+              dir="ltr"
+              className="block truncate text-base font-extrabold tracking-tight text-ink sm:text-lg"
+            >
               {siteConfig.brandName}
             </span>
             <span className="mt-0.5 hidden text-[10px] font-medium tracking-wide text-muted sm:block">
