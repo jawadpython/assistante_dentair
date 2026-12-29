@@ -15,6 +15,7 @@ import { getFirebaseDb } from "@/lib/firebase/client";
 type RegistrationRecord = {
   id: string;
   full_name: string;
+  phone: string;
   age: number;
   education_level: string;
   city: string;
@@ -51,6 +52,7 @@ export function RegistrationsDashboard() {
             return {
               id: document.id,
               full_name: String(data.full_name ?? ""),
+              phone: String(data.phone ?? ""),
               age: typeof data.age === "number" ? data.age : 0,
               education_level: String(data.education_level ?? ""),
               city: String(data.city ?? ""),
@@ -76,6 +78,7 @@ export function RegistrationsDashboard() {
     return records.filter((record) =>
       [
         record.full_name,
+        record.phone,
         record.age,
         record.education_level,
         record.city,
@@ -101,7 +104,9 @@ export function RegistrationsDashboard() {
           className="flex flex-col gap-3 py-5 sm:flex-row sm:items-center sm:justify-between"
         >
           <label className="relative block w-full sm:max-w-md">
-            <span className="sr-only">بحث بالاسم أو المدينة أو المستوى</span>
+            <span className="sr-only">
+              بحث بالاسم أو الهاتف أو المدينة أو المستوى
+            </span>
             <Search
               aria-hidden="true"
               size={17}
@@ -111,7 +116,7 @@ export function RegistrationsDashboard() {
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="بحث بالاسم أو المدينة أو المستوى"
+              placeholder="بحث بالاسم أو الهاتف أو المدينة أو المستوى"
               className="admin-field w-full pr-10"
             />
           </label>
@@ -132,11 +137,12 @@ export function RegistrationsDashboard() {
 
         <div className="overflow-hidden rounded-xl border border-line bg-white shadow-card">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[720px] border-collapse text-right">
+            <table className="w-full min-w-[840px] border-collapse text-right">
               <thead className="bg-sky/70 text-xs font-bold text-ink">
                 <tr>
                   <th scope="col" className="px-4 py-3.5">تاريخ التسجيل</th>
                   <th scope="col" className="px-4 py-3.5">الاسم والنسب</th>
+                  <th scope="col" className="px-4 py-3.5">رقم الهاتف</th>
                   <th scope="col" className="px-4 py-3.5">السن</th>
                   <th scope="col" className="px-4 py-3.5">المستوى الدراسي</th>
                   <th scope="col" className="px-4 py-3.5">المدينة</th>
@@ -145,13 +151,13 @@ export function RegistrationsDashboard() {
               <tbody className="divide-y divide-line text-sm text-ink">
                 {loading ? (
                   <tr>
-                    <td colSpan={5} className="px-4 py-12 text-center text-muted">
+                    <td colSpan={6} className="px-4 py-12 text-center text-muted">
                       جاري تحميل التسجيلات…
                     </td>
                   </tr>
                 ) : filteredRecords.length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="px-4 py-12 text-center text-muted">
+                    <td colSpan={6} className="px-4 py-12 text-center text-muted">
                       ما كاين حتى تسجيل مطابق للبحث.
                     </td>
                   </tr>
@@ -163,6 +169,14 @@ export function RegistrationsDashboard() {
                       </td>
                       <td className="px-4 py-3.5 font-semibold">
                         {record.full_name}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-3.5" dir="ltr">
+                        <a
+                          href={`tel:${record.phone.replace(/[^\d+]/g, "")}`}
+                          className="text-green underline-offset-2 hover:underline"
+                        >
+                          {record.phone}
+                        </a>
                       </td>
                       <td className="px-4 py-3.5" dir="ltr">
                         {record.age}

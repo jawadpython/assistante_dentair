@@ -5,6 +5,7 @@ service cloud.firestore {
     match /registrations/{registrationId} {
       allow create: if request.resource.data.keys().hasAll([
           "full_name",
+          "phone",
           "age",
           "education_level",
           "city",
@@ -13,6 +14,7 @@ service cloud.firestore {
         ])
         && request.resource.data.keys().hasOnly([
           "full_name",
+          "phone",
           "age",
           "education_level",
           "city",
@@ -22,6 +24,9 @@ service cloud.firestore {
         && request.resource.data.full_name is string
         && request.resource.data.full_name.size() >= 2
         && request.resource.data.full_name.size() <= 120
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 8
+        && request.resource.data.phone.size() <= 30
         && request.resource.data.age is int
         && request.resource.data.age >= 1
         && request.resource.data.education_level in ["Niveau Bac", "Bac", "Autre"]

@@ -35,6 +35,7 @@ export function RegistrationForm() {
     resolver: zodResolver(leadSchema),
     defaultValues: {
       full_name: "",
+      phone: "",
       age: undefined,
       education_level: "",
       city: "",
@@ -46,6 +47,7 @@ export function RegistrationForm() {
     const message = [
       "السلام عليكم، بغيت نسجل فـ تكوين Assistante Dentaire Professionnelle مع SYNET Formation.",
       `الاسم والنسب: ${values.full_name}`,
+      `رقم الهاتف: ${values.phone}`,
       `السن: ${values.age}`,
       `المستوى الدراسي: ${values.education_level}`,
       `المدينة: ${values.city}`,
@@ -61,6 +63,7 @@ export function RegistrationForm() {
     try {
       await addDoc(collection(getFirebaseDb(), "registrations"), {
         full_name: values.full_name,
+        phone: values.phone,
         age: values.age,
         education_level: values.education_level,
         city: values.city,
@@ -114,6 +117,31 @@ export function RegistrationForm() {
           />
           <span id="lead-full-name-error">
             <FieldError>{errors.full_name?.message}</FieldError>
+          </span>
+        </div>
+
+        <div>
+          <label htmlFor="lead-phone" className="form-label">
+            رقم الهاتف <span dir="ltr">(Téléphone)</span>
+            <span aria-hidden="true" className="text-orange">
+              {" "}
+              *
+            </span>
+          </label>
+          <input
+            id="lead-phone"
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            dir="ltr"
+            placeholder="+212 6…"
+            className={fieldClass}
+            aria-invalid={Boolean(errors.phone)}
+            aria-describedby={errors.phone ? "lead-phone-error" : undefined}
+            {...register("phone")}
+          />
+          <span id="lead-phone-error">
+            <FieldError>{errors.phone?.message}</FieldError>
           </span>
         </div>
 
