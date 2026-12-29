@@ -1,0 +1,43 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /registrations/{registrationId} {
+      allow create: if request.resource.data.keys().hasAll([
+          "full_name",
+          "age",
+          "education_level",
+          "city",
+          "status",
+          "created_at"
+        ])
+        && request.resource.data.keys().hasOnly([
+          "full_name",
+          "age",
+          "education_level",
+          "city",
+          "status",
+          "created_at"
+        ])
+        && request.resource.data.full_name is string
+        && request.resource.data.full_name.size() >= 2
+        && request.resource.data.full_name.size() <= 120
+        && request.resource.data.age is int
+        && request.resource.data.age >= 1
+        && request.resource.data.education_level in ["Niveau Bac", "Bac", "Autre"]
+        && request.resource.data.city is string
+        && request.resource.data.city.size() >= 2
+        && request.resource.data.city.size() <= 100
+        && request.resource.data.status == "new"
+        && request.resource.data.created_at == request.time;
+
+      // Public read access is enabled at the site owner's request.
+      allow get, list: if true;
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -5,6 +5,7 @@ import {
   BookOpenCheck,
   CalendarDays,
   ClipboardCheck,
+  CircleDollarSign,
   Clock3,
   MonitorCog,
   Stethoscope,
@@ -39,6 +40,11 @@ const informationBlocks = [
     icon: Stethoscope,
     value: "ورشة تدريبية",
     label: "يوم كامل بالعيادة",
+  },
+  {
+    icon: CircleDollarSign,
+    value: "500 درهم / الشهر",
+    label: "200 درهم رسوم التسجيل (مرة واحدة فقط)",
   },
 ];
 
@@ -178,7 +184,7 @@ export default function Home() {
           aria-label="معلومات التكوين"
           className="border-b border-line bg-sky/60 py-7 sm:py-9"
         >
-          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-5 sm:gap-4 sm:px-8 lg:grid-cols-4 lg:px-10">
+          <div className="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-5 sm:gap-4 sm:px-8 lg:grid-cols-5 lg:px-10">
             {informationBlocks.map((block) => {
               const Icon = block.icon;
               return (

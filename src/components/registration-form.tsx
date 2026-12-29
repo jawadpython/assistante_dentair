@@ -2,12 +2,15 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft, LoaderCircle, MessageCircle } from "lucide-react";
+import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { useForm } from "react-hook-form";
 import { siteConfig } from "@/config/site";
+import { getFirebaseDb } from "@/lib/firebase/client";
 import {
   leadSchema,
   type LeadFormValues,
 } from "@/lib/validations/lead";
+import { useState } from "react";
 
 const fieldClass =
   "mt-2 min-h-12 w-full rounded-lg border border-line bg-white px-4 text-base text-ink outline-none transition placeholder:text-slate-400 focus:border-green focus:ring-4 focus:ring-green/10";
@@ -22,6 +25,8 @@ function FieldError({ children }: { children?: string }) {
 }
 
 export function RegistrationForm() {
+  const [submitError, setSubmitError] = useState("");
+  const [whatsappFallback, setWhatsappFallback] = useState("");
   const {
     register,
     handleSubmit,
@@ -36,7 +41,8 @@ export function RegistrationForm() {
     },
   });
 
-  const onSubmit = handleSubmit((values) => {
+  const onSubmit = handleSubmit(async (values) => {
+    setSubmitError("");
     const message = [
       "السلام عليكم، بغيت نسجل فـ تكوين Assistante Dentaire Professionnelle مع SYNET Formation.",
       `الاسم والنسب: ${values.full_name}`,
@@ -49,7 +55,26 @@ export function RegistrationForm() {
       `https://wa.me/${siteConfig.whatsappNumber}`,
     );
     whatsappUrl.searchParams.set("text", message);
-    window.location.assign(whatsappUrl.toString());
+    const whatsappHref = whatsappUrl.toString();
+    setWhatsappFallback(whatsappHref);
+
+    try {
+      await addDoc(collection(getFirebaseDb(), "registrations"), {
+        full_name: values.full_name,
+        age: values.age,
+        education_level: values.education_level,
+        city: values.city,
+        status: "new",
+        created_at: serverTimestamp(),
+      });
+    } catch {
+      setSubmitError(
+        "ما قدرناش نحفظو التسجيل دابا. عاودي المحاولة أو كمّلي عبر WhatsApp.",
+      );
+      return;
+    }
+
+    window.location.assign(whatsappHref);
   });
 
   return (
@@ -168,6 +193,26 @@ export function RegistrationForm() {
             <FieldError>{errors.city?.message}</FieldError>
           </span>
         </div>
+
+        {submitError && (
+          <div
+            className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm leading-6 text-red-800"
+            role="alert"
+          >
+            <p>{submitError}</p>
+            {whatsappFallback && (
+              <a
+                href={whatsappFallback}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-2 inline-flex min-h-9 items-center gap-2 font-bold underline underline-offset-2"
+              >
+                كمّلي التسجيل عبر WhatsApp
+                <ArrowLeft aria-hidden="true" size={15} />
+              </a>
+            )}
+          </div>
+        )}
 
         <button
           type="submit"
